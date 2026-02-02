@@ -69,6 +69,8 @@ export interface Config {
   collections: {
     pages: Page;
     posts: Post;
+    positions: Position;
+    'case-studies': CaseStudy;
     media: Media;
     categories: Category;
     users: User;
@@ -91,6 +93,8 @@ export interface Config {
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
+    positions: PositionsSelect<false> | PositionsSelect<true>;
+    'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -780,6 +784,110 @@ export interface Form {
   createdAt: string;
 }
 /**
+ * Manage job positions and career opportunities
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "positions".
+ */
+export interface Position {
+  id: number;
+  title: string;
+  /**
+   * Full job description and overview
+   */
+  description: string;
+  department:
+    | 'sales'
+    | 'engineering'
+    | 'marketing'
+    | 'operations'
+    | 'design'
+    | 'customer-success'
+    | 'product'
+    | 'finance'
+    | 'human-resources'
+    | 'studio5-creative'
+    | 'analytics'
+    | 'client-services';
+  location: {
+    city: string;
+    state: string;
+    country?: string | null;
+    /**
+     * Check if this is a remote position
+     */
+    isRemote?: boolean | null;
+  };
+  employmentType: 'full-time' | 'part-time' | 'contract' | 'internship' | 'temporary';
+  /**
+   * Date this position was published
+   */
+  publishedAt?: string | null;
+  /**
+   * Application deadline (optional)
+   */
+  closingDate?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies".
+ */
+export interface CaseStudy {
+  id: number;
+  title: string;
+  serviceCategory: string;
+  heroImage?: (number | null) | Media;
+  description: string;
+  tags?:
+    | {
+        tag: string;
+        id?: string | null;
+      }[]
+    | null;
+  stats?:
+    | {
+        icon?: (number | null) | Media;
+        value: string;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  challengeStatement: string;
+  challengeFeatures?:
+    | {
+        feature: string;
+        id?: string | null;
+      }[]
+    | null;
+  solutionStatement: string;
+  solutionFeatures?:
+    | {
+        feature: string;
+        id?: string | null;
+      }[]
+    | null;
+  resultStatement: string;
+  resultFeatures?:
+    | {
+        feature: string;
+        id?: string | null;
+      }[]
+    | null;
+  review?: string | null;
+  reviewer?: string | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
@@ -976,6 +1084,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'posts';
         value: number | Post;
+      } | null)
+    | ({
+        relationTo: 'positions';
+        value: number | Position;
+      } | null)
+    | ({
+        relationTo: 'case-studies';
+        value: number | CaseStudy;
       } | null)
     | ({
         relationTo: 'media';
@@ -1211,6 +1327,81 @@ export interface PostsSelect<T extends boolean = true> {
         id?: T;
         name?: T;
       };
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "positions_select".
+ */
+export interface PositionsSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  department?: T;
+  location?:
+    | T
+    | {
+        city?: T;
+        state?: T;
+        country?: T;
+        isRemote?: T;
+      };
+  employmentType?: T;
+  publishedAt?: T;
+  closingDate?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies_select".
+ */
+export interface CaseStudiesSelect<T extends boolean = true> {
+  title?: T;
+  serviceCategory?: T;
+  heroImage?: T;
+  description?: T;
+  tags?:
+    | T
+    | {
+        tag?: T;
+        id?: T;
+      };
+  stats?:
+    | T
+    | {
+        icon?: T;
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  challengeStatement?: T;
+  challengeFeatures?:
+    | T
+    | {
+        feature?: T;
+        id?: T;
+      };
+  solutionStatement?: T;
+  solutionFeatures?:
+    | T
+    | {
+        feature?: T;
+        id?: T;
+      };
+  resultStatement?: T;
+  resultFeatures?:
+    | T
+    | {
+        feature?: T;
+        id?: T;
+      };
+  review?: T;
+  reviewer?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;
@@ -1749,6 +1940,10 @@ export interface TaskSchedulePublish {
       | ({
           relationTo: 'posts';
           value: number | Post;
+        } | null)
+      | ({
+          relationTo: 'case-studies';
+          value: number | CaseStudy;
         } | null);
     global?: string | null;
     user?: (number | null) | User;
