@@ -71,6 +71,8 @@ export interface Config {
     posts: Post;
     positions: Position;
     'case-studies': CaseStudy;
+    reports: Report;
+    events: Event;
     media: Media;
     categories: Category;
     users: User;
@@ -95,6 +97,8 @@ export interface Config {
     posts: PostsSelect<false> | PostsSelect<true>;
     positions: PositionsSelect<false> | PositionsSelect<true>;
     'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
+    reports: ReportsSelect<false> | ReportsSelect<true>;
+    events: EventsSelect<false> | EventsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -893,6 +897,113 @@ export interface CaseStudy {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Manage reports and publications
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reports".
+ */
+export interface Report {
+  id: number;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  /**
+   * Brief description of the report
+   */
+  description: string;
+  /**
+   * List of key highlights from the report
+   */
+  keyHighlights?:
+    | {
+        highlight: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Time period covered by the report
+   */
+  timeline?: string | null;
+  /**
+   * Upload the report document (PDF or other formats)
+   */
+  document?: (number | null) | Media;
+  /**
+   * Number of pages in the document
+   */
+  docPages?: number | null;
+  /**
+   * Cover image for the report
+   */
+  image?: (number | null) | Media;
+  /**
+   * Date this report was published
+   */
+  publishedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Manage events and schedules
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events".
+ */
+export interface Event {
+  id: number;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  /**
+   * Brief description of the event
+   */
+  description: string;
+  /**
+   * Event date and time
+   */
+  date: string;
+  /**
+   * Type of event
+   */
+  eventType:
+    | 'conference'
+    | 'webinar'
+    | 'summit'
+    | 'workshop'
+    | 'seminar'
+    | 'meetup'
+    | 'networking'
+    | 'training'
+    | 'panel-discussion'
+    | 'product-launch';
+  /**
+   * Check if this is a virtual/online event
+   */
+  isVirtual?: boolean | null;
+  /**
+   * Physical location of the event
+   */
+  location?: string | null;
+  /**
+   * Cover image for the event
+   */
+  image?: (number | null) | Media;
+  /**
+   * Date this event was published
+   */
+  publishedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
@@ -1097,6 +1208,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'case-studies';
         value: number | CaseStudy;
+      } | null)
+    | ({
+        relationTo: 'reports';
+        value: number | Report;
+      } | null)
+    | ({
+        relationTo: 'events';
+        value: number | Event;
       } | null)
     | ({
         relationTo: 'media';
@@ -1411,6 +1530,49 @@ export interface CaseStudiesSelect<T extends boolean = true> {
   reviewer?: T;
   generateSlug?: T;
   slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reports_select".
+ */
+export interface ReportsSelect<T extends boolean = true> {
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  description?: T;
+  keyHighlights?:
+    | T
+    | {
+        highlight?: T;
+        id?: T;
+      };
+  timeline?: T;
+  document?: T;
+  docPages?: T;
+  image?: T;
+  publishedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events_select".
+ */
+export interface EventsSelect<T extends boolean = true> {
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  description?: T;
+  date?: T;
+  eventType?: T;
+  isVirtual?: T;
+  location?: T;
+  image?: T;
+  publishedAt?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
