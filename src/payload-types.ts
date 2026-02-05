@@ -793,6 +793,11 @@ export interface Position {
   id: number;
   title: string;
   /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  /**
    * Full job description and overview
    */
   description: string;
@@ -1339,6 +1344,8 @@ export interface PostsSelect<T extends boolean = true> {
  */
 export interface PositionsSelect<T extends boolean = true> {
   title?: T;
+  generateSlug?: T;
+  slug?: T;
   description?: T;
   department?: T;
   location?:
