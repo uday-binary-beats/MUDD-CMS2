@@ -16,6 +16,8 @@ import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
 import { CaseStudies } from './collections/CaseStudies'
+import { Reports } from './collections/Reports'
+import { Events } from './collections/Events'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -65,7 +67,7 @@ export default buildConfig({
     },
   }),
 
-  collections: [Pages, Posts, Positions, CaseStudies, Media, Categories, Users],
+  collections: [Pages, Posts, Positions, CaseStudies, Reports, Events, Media, Categories, Users],
   cors: '*',
   globals: [Header, Footer],
   plugins: [

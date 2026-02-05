@@ -61,7 +61,6 @@ export const Positions: CollectionConfig = {
         collection: 'positions',
         req,
       }),
-    group: 'Content',
   },
 
   hooks: {
