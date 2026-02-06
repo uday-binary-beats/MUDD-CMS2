@@ -16,10 +16,10 @@ import {
   InlineToolbarFeature,
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
+import { generatePreviewPath } from '@/utilities/generatePreviewPath'
 
 export const Positions: CollectionConfig = {
   slug: 'positions',
-
   access: {
     create: authenticated,
     update: authenticated,
@@ -37,9 +37,30 @@ export const Positions: CollectionConfig = {
 
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'department', 'location', 'employmentType', '_status', 'updatedAt'],
+    defaultColumns: [
+      'title',
+      'slug',
+      'department',
+      'location',
+      'employmentType',
+      '_status',
+      'updatedAt',
+    ],
     description: 'Manage job positions and career opportunities',
-    group: 'Content',
+    livePreview: {
+      url: ({ data, req }) =>
+        generatePreviewPath({
+          slug: data?.slug,
+          collection: 'positions',
+          req,
+        }),
+    },
+    preview: (data, { req }) =>
+      generatePreviewPath({
+        slug: data?.slug as string,
+        collection: 'positions',
+        req,
+      }),
   },
 
   hooks: {
@@ -57,6 +78,7 @@ export const Positions: CollectionConfig = {
         placeholder: 'e.g., Product Specialist',
       },
     },
+    slugField(),
     {
       name: 'description',
       type: 'text',
