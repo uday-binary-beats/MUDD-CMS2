@@ -137,6 +137,14 @@ export const Events: CollectionConfig = {
         description: 'Date this event was published',
       },
     },
+    {
+      name: 'featured',
+      type: 'checkbox',
+      admin: {
+        position: 'sidebar',
+        description: 'Check if the event should be featured',
+      },
+    },
   ],
 
   versions: {
