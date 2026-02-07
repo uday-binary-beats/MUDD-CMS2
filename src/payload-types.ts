@@ -999,6 +999,10 @@ export interface Event {
    * Date this event was published
    */
   publishedAt?: string | null;
+  /**
+   * Check if this event should be featured
+   */
+  featured?: boolean | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1573,6 +1577,7 @@ export interface EventsSelect<T extends boolean = true> {
   location?: T;
   image?: T;
   publishedAt?: T;
+  featured?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
