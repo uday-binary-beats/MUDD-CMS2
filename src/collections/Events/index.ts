@@ -142,7 +142,7 @@ export const Events: CollectionConfig = {
       type: 'checkbox',
       admin: {
         position: 'sidebar',
-        description: 'Check if this event should be featured',
+        description: 'Check if the event should be featured',
       },
     },
   ],
