@@ -856,37 +856,29 @@ export interface CaseStudy {
         id?: string | null;
       }[]
     | null;
-  stats?:
-    | {
-        icon?: (number | null) | Media;
-        value: string;
-        label: string;
-        id?: string | null;
-      }[]
-    | null;
+  stats: {
+    icon?: (number | null) | Media;
+    value: string;
+    label: string;
+    id?: string | null;
+  }[];
   challengeStatement: string;
-  challengeFeatures?:
-    | {
-        feature: string;
-        id?: string | null;
-      }[]
-    | null;
+  challengeFeatures: {
+    feature: string;
+    id?: string | null;
+  }[];
   solutionStatement: string;
-  solutionFeatures?:
-    | {
-        feature: string;
-        id?: string | null;
-      }[]
-    | null;
+  solutionFeatures: {
+    feature: string;
+    id?: string | null;
+  }[];
   resultStatement: string;
-  resultFeatures?:
-    | {
-        feature: string;
-        id?: string | null;
-      }[]
-    | null;
-  review?: string | null;
-  reviewer?: string | null;
+  resultFeatures: {
+    feature: string;
+    id?: string | null;
+  }[];
+  review: string;
+  reviewer: string;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */

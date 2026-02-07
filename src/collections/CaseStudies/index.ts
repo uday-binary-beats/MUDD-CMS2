@@ -53,6 +53,7 @@ export const CaseStudies: CollectionConfig<'case-studies'> = {
     {
       name: 'stats',
       type: 'array',
+      required: true,
       fields: [
         {
           name: 'icon',
@@ -87,6 +88,7 @@ export const CaseStudies: CollectionConfig<'case-studies'> = {
               name: 'challengeFeatures',
               label: 'Features',
               type: 'array',
+              required: true,
               fields: [
                 {
                   name: 'feature',
@@ -110,6 +112,7 @@ export const CaseStudies: CollectionConfig<'case-studies'> = {
               name: 'solutionFeatures',
               label: 'Features',
               type: 'array',
+              required: true,
               fields: [
                 {
                   name: 'feature',
@@ -133,6 +136,7 @@ export const CaseStudies: CollectionConfig<'case-studies'> = {
               name: 'resultFeatures',
               label: 'Features',
               type: 'array',
+              required: true,
               fields: [
                 {
                   name: 'feature',
@@ -148,10 +152,12 @@ export const CaseStudies: CollectionConfig<'case-studies'> = {
     {
       name: 'review',
       type: 'text',
+      required: true,
     },
     {
       name: 'reviewer',
       type: 'text',
+      required: true,
     },
     slugField(),
   ],
