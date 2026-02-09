@@ -8,6 +8,7 @@ import { Categories } from './collections/Categories'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
+import { News } from './collections/News'
 import { Positions } from './collections/Position'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
@@ -67,7 +68,7 @@ export default buildConfig({
     },
   }),
 
-  collections: [Pages, Posts, Positions, CaseStudies, Reports, Events, Media, Categories, Users],
+  collections: [Pages, Posts, News, Positions, CaseStudies, Reports, Events, Media, Categories, Users],
   cors: '*',
   globals: [Header, Footer],
   plugins: [

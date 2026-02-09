@@ -72,6 +72,14 @@ export const Posts: CollectionConfig<'posts'> = {
       required: true,
     },
     {
+      name: 'description',
+      type: 'textarea',
+      required: true,
+      admin: {
+        description: 'Brief description of the post',
+      },
+    },
+    {
       type: 'tabs',
       tabs: [
         {
@@ -179,6 +187,15 @@ export const Posts: CollectionConfig<'posts'> = {
             return value
           },
         ],
+      },
+    },
+    {
+      name: 'featured',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description: 'Check if the post should be featured',
       },
     },
     {
