@@ -19,7 +19,7 @@ import { getServerSideURL } from './utilities/getURL'
 import { CaseStudies } from './collections/CaseStudies'
 import { Reports } from './collections/Reports'
 import { Events } from './collections/Events'
-
+import fs from 'fs'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
@@ -64,12 +64,18 @@ export default buildConfig({
   editor: defaultLexical,
   db: postgresAdapter({
     pool: {
-      connectionString: process.env.DATABASE_URL || '', ssl: {
-      rejectUnauthorized: false,
-      
-    },
+      host: 'payload-cms.cbk0yi4gyi2l.ap-south-1.rds.amazonaws.com',
+      port: 5432,
+      database: 'postgres',
+      user: 'postgres',
+      password: process.env.DB_PASSWORD,
+      ssl: {
+        rejectUnauthorized: false,
+        ca: fs.readFileSync(path.resolve(dirname, '../global-bundle.pem')).toString(),
+      },
     },
   }),
+ 
 
   collections: [Pages, Posts, News, Positions, CaseStudies, Reports, Events, Media, Categories, Users],
   cors: '*',
