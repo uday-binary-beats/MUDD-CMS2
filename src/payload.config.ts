@@ -8,6 +8,7 @@ import { Categories } from './collections/Categories'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
+import { News } from './collections/News'
 import { Positions } from './collections/Position'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
@@ -19,7 +20,6 @@ import { CaseStudies } from './collections/CaseStudies'
 import { Reports } from './collections/Reports'
 import { Events } from './collections/Events'
 import fs from 'fs'
-
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
@@ -61,7 +61,6 @@ export default buildConfig({
     },
   },
   editor: defaultLexical,
-
   db: postgresAdapter({
     pool: {
       host: 'payload-cms.cbk0yi4gyi2l.ap-south-1.rds.amazonaws.com',
@@ -75,8 +74,9 @@ export default buildConfig({
       },
     },
   }),
+ 
 
-  collections: [Pages, Posts, Positions, CaseStudies, Reports, Events, Media, Categories, Users],
+  collections: [Pages, Posts, News, Positions, CaseStudies, Reports, Events, Media, Categories, Users],
   cors: '*',
   globals: [Header, Footer],
   plugins: [

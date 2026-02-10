@@ -5,6 +5,7 @@ const collectionPrefixMap: Partial<Record<CollectionSlug, string>> = {
   pages: '',
   reports: '/reports',
   events: '/events',
+  news: '/news',
 }
 
 type Props = {
