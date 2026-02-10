@@ -227,6 +227,8 @@ export const post2: (args: PostArgs) => RequiredDataFromCollectionSlug<'posts'> 
       title: 'Global Gaze: Beyond the Headlines',
     },
     relatedPosts: [], // this is populated by the seed script
+    description:
+        'Explore the untold and overlooked. A magnified view into the corners of the world, where every story deserves its spotlight.',
     title: 'Global Gaze: Beyond the Headlines',
   }
 }

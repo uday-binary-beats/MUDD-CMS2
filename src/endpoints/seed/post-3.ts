@@ -263,6 +263,7 @@ export const post3: (args: PostArgs) => RequiredDataFromCollectionSlug<'posts'> 
       title: 'Dollar and Sense: The Financial Forecast',
     },
     relatedPosts: [], // this is populated by the seed script
+    description: `Money isn't just currency; it's a language. Dive deep into its nuances, where strategy meets intuition in the vast sea of finance.`,
     title: 'Dollar and Sense: The Financial Forecast',
   }
 }
