@@ -1000,7 +1000,7 @@ export interface Event {
    */
   publishedAt?: string | null;
   /**
-   * Check if this event should be featured
+   * Check if the event should be featured
    */
   featured?: boolean | null;
   updatedAt: string;
