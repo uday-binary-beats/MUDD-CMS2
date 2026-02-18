@@ -88,6 +88,41 @@ export const Positions: CollectionConfig = {
       },
     },
     {
+      name: 'salary',
+      type: 'text',
+      admin: {
+        description: 'Salary or salary range for this position',
+      },
+    },
+    {
+      name: 'jobDuties',
+      type: 'array',
+      label: 'Job Duties',
+      admin: {
+        description: 'List of responsibilities and duties for this position',
+      },
+      fields: [
+        {
+          name: 'duty',
+          type: 'text',
+        },
+      ],
+    },
+    {
+      name: 'requirements',
+      type: 'array',
+      label: 'Requirements',
+      admin: {
+        description: 'List of qualifications and requirements for this position',
+      },
+      fields: [
+        {
+          name: 'requirement',
+          type: 'text',
+        },
+      ],
+    },
+    {
       name: 'department',
       type: 'select',
       required: true,

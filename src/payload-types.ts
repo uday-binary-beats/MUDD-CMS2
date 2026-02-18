@@ -868,6 +868,28 @@ export interface Position {
    * Full job description and overview
    */
   description: string;
+  /**
+   * Salary or salary range for this position
+   */
+  salary?: string | null;
+  /**
+   * List of responsibilities and duties for this position
+   */
+  jobDuties?:
+    | {
+        duty?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * List of qualifications and requirements for this position
+   */
+  requirements?:
+    | {
+        requirement?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   department:
     | 'sales'
     | 'engineering'
@@ -1556,6 +1578,19 @@ export interface PositionsSelect<T extends boolean = true> {
   generateSlug?: T;
   slug?: T;
   description?: T;
+  salary?: T;
+  jobDuties?:
+    | T
+    | {
+        duty?: T;
+        id?: T;
+      };
+  requirements?:
+    | T
+    | {
+        requirement?: T;
+        id?: T;
+      };
   department?: T;
   location?:
     | T
