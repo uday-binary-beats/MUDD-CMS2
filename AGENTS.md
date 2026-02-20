@@ -66,7 +66,7 @@ export default buildConfig({
 
 ## Collections
 
-### Basic Collection
+### Basic Collections
 
 ```typescript
 import type { CollectionConfig } from 'payload'
